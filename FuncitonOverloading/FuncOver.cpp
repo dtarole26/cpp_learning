@@ -1,5 +1,9 @@
 /* allowed same name but different parameter 
 Compile time polymorphism 
+Type can be:
+1. no of arguments
+2. different parameter
+3. order of parameter
 */
 #include<iostream>
 class TemperatureSensor{
