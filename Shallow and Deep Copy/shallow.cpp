@@ -23,6 +23,9 @@ class UARTbuffer{
     int getData() const {
       return *data;
     }
+    ~UARTbuffer(){
+      delete data;
+    }
 
 };
 int main()
