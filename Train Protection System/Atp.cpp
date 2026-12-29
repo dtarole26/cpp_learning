@@ -1,5 +1,12 @@
 /* Railway automatic train protection system
-
+what covered in this exercise:
+1.encapsulation
+2.Inheritance 
+3.constructor
+4.getter setter funcions
+5.constant member function
+6.static contexpr
+7. enum class
 */
 #include<iostream>
 using namespace std;
@@ -7,6 +14,7 @@ class RailwayDevice{
 private:
   int DeviceId;
 public:
+  // paramterized constructor
   RailwayDevice(int id):DeviceId(id){
   }
   void SetDeviceId(int id){
@@ -16,6 +24,7 @@ public:
     cout << "Device Id: " << DeviceId << endl;
   }
 };
+// Single inheritance
 class Sensor: public RailwayDevice
 {
 private:
@@ -32,6 +41,8 @@ public:
   }
   
 };
+// Multilevel inheritance
+// virutal to avoid diamond problem
 class SpeedSensor : virtual public Sensor
 {
   private:
@@ -61,12 +72,14 @@ class SignalSensor: virtual public Sensor
   private:
     Signal CurrentSignal;
   public:
+    // consturctor 
     SignalSensor(int id): Sensor(id), CurrentSignal(Signal::RED){
 
     }
     void setSignal(Signal signal){
       CurrentSignal = signal;
     }
+    // constant member function
     Signal getSignal() const{
       return CurrentSignal;
     }
@@ -87,11 +100,14 @@ class SignalSensor: virtual public Sensor
       }
     }
 };
+//Hybird inheritance
 class TrainProtectionSystem: public SpeedSensor,public SignalSensor
 {
   private:
+    // static constant expression 
     static constexpr int GREEN_SPEED_LIMIT = 100;
     static constexpr int YELLOW_SPEED_LIMIT = 40;
+    // private member function , used within the class only
     void applyBrake() const{
       cout << "Brake Applied\n";
     }
