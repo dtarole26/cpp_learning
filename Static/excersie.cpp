@@ -11,7 +11,8 @@ class Battery{
     // Non Static data members
     float voltage;
     float temperature;
-   // Statuc Data member
+   // Static Data member
+   // Decalration part
     static float maxVoltage;
     static float minVoltage;
   public:
@@ -43,6 +44,7 @@ class Battery{
     }
 };
 //Initialize static data member
+// Define part
 float Battery :: minVoltage = 3.0f;
 float Battery :: maxVoltage = 4.2f;
 int main(){
